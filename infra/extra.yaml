@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Sumber daya tambahan WordPress Desa Cilacap
+Parameters:
+  AdminEmail:
+    Type: String
+Resources:
+  ArsipBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: Enabled
+  NotifTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: wp-cfn-topic
+      Subscription:
+        - Endpoint: !Ref AdminEmail
+          Protocol: email
+  CfnQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: wp-cfn-queue
+      VisibilityTimeout: 60
+Outputs:
+  BucketName:
+    Value: !Ref ArsipBucket
+  TopicArn:
+    Value: !Ref NotifTopic
