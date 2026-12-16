@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Buku Tamu Desa Cilacap</title></head>
+<body>
+<h1>Buku Tamu</h1>
+<input id="nama" placeholder="Nama"><br>
+<textarea id="pesan" placeholder="Pesan"></textarea><br>
+<button onclick="kirim()">Kirim</button>
+<ul id="daftar"></ul>
+<script>
+const API = 'https://dgl0g5vs12.execute-api.us-east-1.amazonaws.com/prod/tamu';
+async function muat() {
+  const data = await (await fetch(API)).json();
+  document.getElementById('daftar').innerHTML = '';
+  for (const t of data) {
+    const li = document.createElement('li');
+    li.textContent = t.nama + ': ' + t.pesan;
+    document.getElementById('daftar').appendChild(li);
+  }
+}
+async function kirim() {
+  await fetch(API, { method: 'POST', body: JSON.stringify({
+    nama: document.getElementById('nama').value,
+    pesan: document.getElementById('pesan').value }) });
+  muat();
+}
+muat();
+</script>
+</body>
+</html>
